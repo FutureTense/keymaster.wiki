@@ -1,14 +1,14 @@
 # Overview
-### [Home](Home)
+
+## [Home](Home)
 
  [Pre Installation Steps (IMPORTANT)](Pre-Installation-Steps-(IMPORTANT))
 
-<!---
- [Installation](https://github.com/FutureTense/keymaster/wiki/Install-the-integration)
---->
  [Installing the integration](Install-the-integration)
 
- [Lovelace View](Lovelace-View)
+ [Lovelace Configuration (Automatic)](Lovelace-Configuration-Automatic)
+
+ [Lovelace Configuration (Manual, Deprecated)](Lovelace-Configuration-Manual-Deprecated)
 
  [Notification Example Script](Notification-Example-Script)
 
