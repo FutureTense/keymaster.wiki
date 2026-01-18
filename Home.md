@@ -6,7 +6,7 @@ Setting up a lock for the entire family can be accomplished in a matter of secon
 
 ## Lovelace Dashboard
 
-Keymaster includes [Lovelace Configuration (Automatic)](Lovelace-Configuration-Automatic) that automatically generates dashboards for managing your locks. Create a complete Keymaster dashboard with a single line of YAML, or add individual lock views to existing dashboards.
+Keymaster can automatically generate dashboards for managing your locks using Lovelace strategies. Create a complete Keymaster dashboard with a single line of YAML, or add individual lock views to existing dashboards, you have complete flexibility over how much of the UI you want to adopt. To learn more, review the docs on [Lovelace Configuration (Automatic)](Lovelace-Configuration-Automatic).
 
 ## Selecting a Z-Wave Network
 
