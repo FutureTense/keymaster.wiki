@@ -24,7 +24,7 @@ The easiest way to use Keymaster is to create a dedicated dashboard that automat
 
 ```yaml
 strategy:
-  type: custom:keymaster-dashboard
+  type: custom:keymaster
 ```
 
 10. Click **Save**, then **Done**
