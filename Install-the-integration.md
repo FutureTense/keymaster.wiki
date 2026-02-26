@@ -1,59 +1,57 @@
 # Install keymaster via HACS
 
-This integration can be added to your installation manually, but the *supported* method requires you to use The [Home Assistant Community Store](https://community.home-assistant.io/t/custom-component-hacs/121727).  If you dont't already have HACS, it is [simple to install](https://hacs.xyz/docs/setup/prerequisites/).
+This integration can be added manually, but the supported method is via [HACS](https://community.home-assistant.io/t/custom-component-hacs/121727). If you do not already have HACS, it is [simple to install](https://hacs.xyz/docs/setup/prerequisites/).
 
-Open HACS and select the Integrations tab.  Click the + icon at the bottom right and search for `keymaster`.  You will then get a message that the integration requires Home Assistant to be restarted.  Please do so.
+Open HACS, go to **Integrations**, click **+**, and search for `keymaster`. You will be prompted to restart Home Assistant.
 
-You need to create an integration for each lock you want to control.  Select Configuration | Integrations.  Click the + icon at the bottom right and search for **keymaster** and select it.
+Create one Keymaster config entry per lock you want to manage:
 
-If the integration ***does not*** show up when searching, press `F5` from the integration screen to refresh the list of integrations.
+1. Go to **Settings** → **Devices & Services**
+2. Click **Add Integration**
+3. Search for **keymaster**
 
-The integration UI will prompt you for several values.  Below we are using the default entity names that are created for a Schlage BE469 lock.
+If keymaster does not appear in the integration list right away, refresh the page and try again.
 
-**Note:** Renaming your entities is ***not required***, but it's *recommended* to amend the door name to the end of your entities for your sanity, example: `sensor.be469zp_connect_smart_deadbolt_user_code_backdoor`
+> Keymaster currently supports lock entities from `zwave_js`.
 
-***
+## Config flow fields
 
-## What you'll see
+Keymaster will prompt for these values:
 
-***IMAGE PENDING UPDATE***
+1. **keymaster Lock Name**  
+   Friendly lock name used for entities and notifications (example: `frontdoor`).
 
-<img src="https://github.com/FutureTense/keymaster/raw/main/docs/integration_screen_wiki.png" alt="Integration Screen" />
+2. **Physical Lock**  
+   The `lock.*` entity for this door.
 
-### 1.  **Parent lock**
+3. **keymaster Parent Lock (optional)**  
+   Makes this lock a child lock and inherits slot settings from a parent lock.
 
-Use this to make this lock a `child` of the specified `parent` lock.  This will copy all of the names/PIN/settings from the parent to this lock.  Any changes made to the parent lock will happen on this lock allowing you to manage multiple locks from one location.
+4. **Code Slots**  
+   Number of user code slots to manage.
 
-### 2.  **Z-wave lock**
+5. **Starting Code Slot #**  
+   Slot offset for locks that do not start at slot 1.
 
-Use the dropdown and select your Z-Wave lock.  The default for Schlage looks like `lock.be469zp_connect_smart_deadbolt_locked`, this drop down will only show available lock devices.
+6. **Door Sensor (optional)**  
+   A `binary_sensor.*` entity for door open/closed state.
 
-### 3.  **Code slots**
+7. **Alarm Level/User Code Sensor (optional)**  
+   Sensor used to identify which slot triggered a keypad action.
 
-The number of code slots or PINS you want to manage.  The maxinum number is depedant upon your lock.  Don't create more slots than you will actually need, because too many can slow your lovelace UI down.
+8. **Alarm Type/Access Control Sensor (optional)**  
+   Sensor used to identify lock action type.
 
-### 4. **Start from code slot #**
+9. **Notification Script (optional)**  
+   Script entity used for keymaster notifications. If empty, defaults to `script.keymaster_<lock_name>_manual_notify`.
 
-Unless you are using an `ID Brand` lock or a lock where the user codes do not start at slot 1, leave this as the default `1`, otherwise `ID Brand` locks start at around user code 50 due to RFID/Bluetooth/etc codes.
+10. **Enable the advanced date range feature**  
+    Enables per-slot date range controls.
 
-### 5.  **Lock Name**
+11. **Enable the advanced day of week feature**  
+    Enables per-slot day/time scheduling controls.
 
-Give your lock a name that will be used in notifications, e.g. *frontdoor*
+12. **Hide PINs in UI**  
+    Stores PIN text entities in password mode.
 
-### 6.  **Door Sensor**
-
-If your lock has a sensor that determines if the door is opened/closed, select it here.  The Schlage doesn't have one but you can use a third party sensor or specify any sensor here.
-
-### 7.  **User Code Sensor**
-
-This sensor returns the slot number for a user that just entered their lock PIN.  Schlage value: `sensor.be469zp_connect_smart_deadbolt_user_code`
-
-### 8.  **Access Control Sensor**
-
-This sensor returns the command number just executed by the lock.  Schlage value: `sensor.be469zp_connect_smart_deadbolt_access_control`
-
-### 9.  **Path to packages directory**
-
-The default `packages/keymaster` should suffice.
-
-> **Note:** This directory is used to generate YAML files for the deprecated manual Lovelace setup. For new installations, we recommend using [Lovelace Configuration (Automatic)](Lovelace-Configuration-Automatic) instead, which automatically generates your dashboard without any manual YAML configuration.
+After saving, Keymaster creates entities immediately and auto-generates Lovelace strategy files.

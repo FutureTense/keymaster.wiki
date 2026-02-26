@@ -6,6 +6,15 @@ Keymaster provides Lovelace strategies that automatically generate dashboards an
 
 The Keymaster frontend must be loaded. This happens automatically when you have at least one Keymaster integration configured.
 
+If your Home Assistant Lovelace resources are managed in YAML mode, add this manually:
+
+```yaml
+lovelace:
+  resources:
+    - url: /keymaster_files/keymaster.js
+      type: module
+```
+
 ## Dashboard Strategy
 
 The easiest way to use Keymaster is to create a dedicated dashboard that automatically shows all your configured locks.
@@ -115,3 +124,5 @@ Lovelace strategies are generated dynamically. If you add or remove locks:
 
 1. Refresh your browser
 2. If using a dashboard strategy, views will automatically update
+
+If you rely on the generated per-lock YAML files, you can run `keymaster.regenerate_lovelace` from **Developer Tools** → **Actions**.
