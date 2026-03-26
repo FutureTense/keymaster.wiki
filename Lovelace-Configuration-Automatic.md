@@ -103,6 +103,14 @@ views:
 
 ## Troubleshooting
 
+### "Timeout waiting for strategy element ... to be registered"
+
+This message appears when there is a typo in the strategy type.
+
+Ensure that you copied and pasted the full, correct strategy name into the YAML configuration.
+
+Note:  A previous version of this page had a typo in the strategy type. Copy and paste the corrected version into your YAML configuration.
+
 ### "No Keymaster configurations found!"
 
 This message appears when:
