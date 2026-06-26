@@ -16,7 +16,7 @@ Keymaster supports multiple lock integrations and communication protocols via a 
 - **[Zigbee2MQTT](https://www.zigbee2mqtt.io/)** (`mqtt`) - MQTT-based control (requires `expose_pin: true` in Z2M configuration).
 - **[ZHA](https://www.home-assistant.io/integrations/zha/)** (`zha`) - Native HA Zigbee Home Automation integration (Note: Many Zigbee locks do not support querying/reading PIN codes directly, meaning ZHA must rely on Keymaster's state cache).
 - **[Schlage WiFi](https://www.home-assistant.io/integrations/schlage/)** (`schlage`) - Virtual slot mapping by prefixing tags to code names.
-- **[Local Akuvox](https://github.com/firstof9/ha-local-akuvox)** (`local_akuvox`) - Virtual slot mapping by tagging door controller user names.
+- **[Local Akuvox](https://github.com/tykeal/homeassistant-local-akuvox)** (`local_akuvox`) - Virtual slot mapping by tagging door controller user names.
 
 Make sure your lock is already included and working in your respective integration before configuring Keymaster.
 
