@@ -8,10 +8,16 @@ Setting up a lock for the entire family can be accomplished in a matter of secon
 
 Keymaster can automatically generate dashboards for managing your locks using Lovelace strategies. Create a complete Keymaster dashboard with a single line of YAML, or add individual lock views to existing dashboards, you have complete flexibility over how much of the UI you want to adopt. To learn more, review the docs on [Lovelace Configuration (Automatic)](Lovelace-Configuration-Automatic).
 
-## Supported lock integration
+## Supported Lock Providers
 
-Current Keymaster setup supports lock entities from [`zwave_js`](https://www.home-assistant.io/integrations/zwave_js/).
+Keymaster supports multiple lock integrations and communication protocols via a provider abstraction model:
 
-Before installing Keymaster, make sure your lock is already included and working in Z-Wave JS.
+- **[Z-Wave JS](https://www.home-assistant.io/integrations/zwave_js/)** (`zwave_js`) - Direct node-based lock control with full pin/metadata querying.
+- **[Zigbee2MQTT](https://www.zigbee2mqtt.io/)** (`mqtt`) - MQTT-based control (requires `expose_pin: true` in Z2M configuration).
+- **[ZHA](https://www.home-assistant.io/integrations/zha/)** (`zha`) - Native HA Zigbee Home Automation integration (Note: Many Zigbee locks do not support querying/reading PIN codes directly, meaning ZHA must rely on Keymaster's state cache).
+- **[Schlage WiFi](https://www.home-assistant.io/integrations/schlage/)** (`schlage`) - Virtual slot mapping by prefixing tags to code names.
+- **[Local Akuvox](https://github.com/firstof9/ha-local-akuvox)** (`local_akuvox`) - Virtual slot mapping by tagging door controller user names.
+
+Make sure your lock is already included and working in your respective integration before configuring Keymaster.
 
 Also note: as of keymaster **v0.1.0**, the `packages` directory structure is no longer used and can be deleted.

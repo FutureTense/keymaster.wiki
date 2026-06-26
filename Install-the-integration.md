@@ -12,7 +12,7 @@ Create one Keymaster config entry per lock you want to manage:
 
 If keymaster does not appear in the integration list right away, refresh the page and try again.
 
-> Keymaster currently supports lock entities from `zwave_js`.
+> Keymaster supports lock entities from various integrations via its provider abstraction model (e.g., Z-Wave JS, ZHA, Zigbee2MQTT, Schlage, Local Akuvox).
 
 ## Config flow fields
 
@@ -55,3 +55,12 @@ Keymaster will prompt for these values:
     Stores PIN text entities in password mode.
 
 After saving, Keymaster creates entities immediately and auto-generates Lovelace strategy files.
+
+## Options configuration
+
+After initial setup, you can customize additional settings by going to **Settings** → **Devices & Services**, finding your Keymaster entry, and clicking **Configure**:
+
+1. **Redact slot names in debug logs**  
+   Hides slot names in Home Assistant debug logs to protect privacy.
+2. **Redact PIN codes in debug logs**  
+   Hides PIN code values in Home Assistant debug logs.
