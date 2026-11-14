@@ -59,15 +59,17 @@ views:
 
 ### View Strategy Options
 
-| Option | Required | Description |
-|--------|----------|-------------|
-| `lock_name` | Yes* | The name of the lock as configured in Keymaster |
-| `config_entry_id` | Yes* | The config entry ID (alternative to lock_name) |
-| `title` | No | Override the view tab title |
-| `icon` | No | Set a custom icon for the view tab |
-| `path` | No | Custom URL path for the view |
-| `visible` | No | Control view visibility |
-| `theme` | No | Apply a specific theme to the view |
+View-level options (`title`, `icon`, `path`, `visible`, `theme`) should be placed at the view level alongside `strategy:` so Home Assistant's tab bar displays them properly:
+
+| Option | Required | Placement | Description |
+|--------|----------|-----------|-------------|
+| `lock_name` | Yes* | Under `strategy:` | The name of the lock as configured in Keymaster |
+| `config_entry_id` | Yes* | Under `strategy:` | The config entry ID (alternative to lock_name) |
+| `title` | No | View level | Override the view tab title |
+| `icon` | No | View level | Set a custom icon for the view tab |
+| `path` | No | View level | Custom URL path for the view |
+| `visible` | No | View level | Control view visibility |
+| `theme` | No | View level | Apply a specific theme to the view |
 
 *Provide either `lock_name` or `config_entry_id`, not both.
 
@@ -75,11 +77,11 @@ views:
 
 ```yaml
 views:
-  - strategy:
+  - title: Front Lock
+    icon: mdi:door-closed-lock
+    strategy:
       type: custom:keymaster
       lock_name: Front Door
-      title: Front Lock
-      icon: mdi:door-closed-lock
 ```
 
 ## Section Strategy
